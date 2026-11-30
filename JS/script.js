@@ -1,21 +1,3 @@
-// const serieExemple = [
-//   {
-//     id: "demo-1",
-//     name: "Les Explorateurs",
-//     language: "French",
-//     genres: ["Adventure", "Drama"],
-//     status: "Running",
-//     image: null
-//   },
-//   {
-//     id: "demo-2",
-//     name: "Les Explorateurs",
-//     language: "French",
-//     genres: ["Adventure", "Drama"],
-//     status: "Running",
-//     image: null
-//   }
-// ];
 
 const catalogue = document.querySelector('#catalogue');
 
@@ -25,11 +7,14 @@ function creeCard(serie) {
   const img = document.createElement('img');
   img.className = "w-full h-40 object-cover rounded-t-xl"
 
-  if (serie.image) {
-    img.src = serie.image.original;
-  } else {
-    img.src = "/JS/image/image.png";
-  }
+if (serie.image) {
+  img.src = serie.image.medium;
+} else {
+  img.src = "JS/image/image.png";
+}
+img.onerror = () => {
+  img.src = "JS/image/image.png";
+};
   img.alt = serie.name;
   article.appendChild(img)
 
@@ -53,7 +38,12 @@ function creeCard(serie) {
 
   const p = document.createElement('p')
   p.className = 'text-xs text-zinc-300 mt-2'
-  p.textContent = serie.summary.slice(4,50)+".";
+ const textePropre = (serie.summary || "Pas de description")
+  .replace(/<[^>]*>/g, "");
+
+p.textContent = textePropre.slice(0, 50) + ".";
+
+
   div.appendChild(p);
 
   article.appendChild(div);
@@ -159,10 +149,11 @@ fetch(api)
     }
     console.log(data);
   });
+  
 
-
-
-  function validerFormulaire(titre, genre) {
+function validerFormulaire(titre, genre) {
+  erreurNom.textContent="";
+  erreurGenre.textContent="";
 let  Valide=true;
 
    if (titre === "") {
@@ -201,9 +192,12 @@ function ajouterSerie(event) {
     image: null,
     summary: desc
   };
+
     series.unshift(nouvelleSerie);
-event.target.reset();
-alert('Série ajoutée avec succès')
+   event.target.reset();
+   const genres = extraireGenres(series);
+   remplirGenres(genres);
+   alert('Série ajoutée avec succès')
  actualiserCatalogue();
 
 
@@ -215,22 +209,4 @@ alert('Série ajoutée avec succès')
   // TODO : push(), reset(), confirmation, actualiserCatalogue().
 }
 formulaire.addEventListener('submit', ajouterSerie);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

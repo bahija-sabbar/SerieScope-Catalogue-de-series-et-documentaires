@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sériescope</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
     <!-- <link href="CSS/style.css" rel="stylesheet"> -->
 </head>
 
@@ -33,6 +34,18 @@
                             id="nom" placeholder="Ex. The Bear" >
                          <p id="err-nom" class="text-red-500 text-xs mt-1"></p>
                           </div>
+                          <div>
+    <label for="language" class="block">Langue *</label>
+
+    <input
+        type="text"
+        id="language"
+        name="language"
+        placeholder="Ex. English"
+        class="bg-zinc-800 border border-zinc-700 p-3 rounded-lg w-full"
+    >
+    <p id="err-language" class="text-red-500 text-xs mt-1"></p>
+</div>
                          <div>
                         <label for="genre" class=" block"> Genre(s) *<span class="text-xs text-zinc-400">séparés par des
                                 virgules</span></label>
@@ -75,6 +88,18 @@
                     <option value="Science-fiction">Science-fiction</option>
                 </select>
             </div>
+            <div class="flex flex-col gap-2">
+
+    <label for="lang" class="font-bold">Langue</label>
+
+    <select
+        id="lang"
+        class="w-full bg-zinc-800 border border-zinc-700 p-3 rounded-lg outline-none"
+    >
+        <option value="">Toutes les langues</option>
+    </select>
+
+</div>
             <button  id='reset' type="button" class="bg-zinc-800 border border-zinc-700 p-3 px-4 rounded-lg whitespace-nowrap"> ↻
                 Réinitialiser</button>
         </form>
@@ -109,7 +134,7 @@
     </main>
 
 
-    <script src="/JS/script.js"></script>
+    <script   type="module" src="src/main.js"></script>
 </body>
 
 </html>
