@@ -32,20 +32,20 @@ export function initialiserGenres(series) {
     remplirGenres(genres);
 }
 
- export function actualiserCatalogue(series) {
-  const textR = recherche.value.trim().toLowerCase();
-  const genreChoisi = filtreGenre.value;
+//  export function actualiserCatalogue(series) {
+//   const textR = recherche.value.trim().toLowerCase();
+//   const genreChoisi = filtreGenre.value;
 
-  const resultats = series.filter((serie) => {
-    const nom = (serie.name || "").toLowerCase();
-    const genres = serie.genres || [];
-    const Nom = nom.includes(textR);
-    const Genre = genreChoisi === "" || genres.includes(genreChoisi);
-    return Nom && Genre;
-  });
+//   const resultats = series.filter((serie) => {
+//     const nom = (serie.name || "").toLowerCase();
+//     const genres = serie.genres || [];
+//     const Nom = nom.includes(textR);
+//     const Genre = genreChoisi === "" || genres.includes(genreChoisi);
+//     return Nom && Genre;
+//   });
 
-  afficherSeries(resultats);
-}
+//   afficherSeries(resultats);
+// }
 
 function remplirGenres(genres) {
     if (!filtreGenre) return;
@@ -214,6 +214,7 @@ export async function suprimerSérie(id, series) {
         afficherSeries(series);
 
         alert("Série supprimée avec succès");
+        
 
     } catch (error) {
         console.log(error);

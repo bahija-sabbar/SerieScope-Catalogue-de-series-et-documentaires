@@ -1,7 +1,7 @@
 // import { state } from "./data/store.js";
 import { getAll } from "./services/serieService.js";
-import { afficherSeries, } from "./ui/cards.js";
-import { ajouterSerie ,  initialiserGenres,actualiserCatalogue , recherche, filtreGenre,btnReset  } from "./ui/form.js";
+import { afficherSeries, suprimerSérie  } from "./ui/cards.js";
+import { ajouterSerie ,  initialiserGenres, recherche, filtreGenre,btnReset  } from "./ui/form.js";
 import { initialiserLangues, filtreLangue, actualiserCatalogue } from "./ui/filters.js";
 const formulaire = document.querySelector('#form-ajout')
 let series= [];
@@ -36,4 +36,5 @@ btnReset.addEventListener('click', () => {
  filtreLangue.value = '';
   actualiserCatalogue(series);
 });
+
 
